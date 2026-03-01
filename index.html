@@ -3,108 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>QuickCoffee SISE - Prototipo Oficial</title>
+    <title>QuickCoffee SISE - Prototipo Funcional</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
         :root { --sise-orange: #f37021; }
-        body { font-family: 'Poppins', sans-serif; background-color: #0f172a; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-        .iphone-frame { width: 100%; max-width: 375px; height: 100%; max-height: 812px; background: white; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
-        @media (min-width: 640px) { .iphone-frame { border-radius: 40px; height: 90vh; border: 10px solid #1e293b; } }
-        .screen { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.25s ease-out; }
-        .active { display: flex; }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #0f172a; 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-container { 
+            width: 100%; 
+            max-width: 414px; 
+            background: #ffffff; 
+            height: 100vh; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+        .screen { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+        .active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .btn-primary { background-color: var(--sise-orange); color: white; }
+        .btn-orange { background-color: var(--sise-orange); color: white; transition: all 0.2s; }
+        .btn-orange:active { transform: scale(0.95); opacity: 0.9; }
+        .product-card { transition: all 0.2s; border: 1px solid #f1f5f9; }
+        .product-card:active { background-color: #fff7ed; border-color: #fdba74; }
     </style>
 </head>
 <body>
-    <div class="iphone-frame">
-        <!-- PANTALLA INICIO -->
-        <div id="home" class="screen active">
-            <header class="p-6 bg-white sticky top-0 z-20 flex justify-between items-center">
-                <div>
-                    <p class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Campus SISE</p>
-                    <h1 class="text-2xl font-extrabold text-slate-800">QuickCoffee</h1>
+
+<div class="app-container">
+    
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="home" class="screen active">
+        <header class="p-6 flex justify-between items-center bg-white border-b border-slate-50">
+            <div>
+                <p class="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Campus SISE</p>
+                <h1 class="text-2xl font-black text-slate-800">QuickCoffee</h1>
+            </div>
+            <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">👤</div>
+        </header>
+
+        <div class="flex-grow overflow-y-auto no-scrollbar p-5">
+            <!-- Saldo Card -->
+            <div class="bg-slate-900 rounded-[2.5rem] p-6 text-white mb-8 shadow-xl">
+                <p class="text-[10px] opacity-60 uppercase font-bold mb-1">Mi Billetera SISE</p>
+                <p class="text-3xl font-black text-orange-400">S/ 25.00</p>
+                <div class="mt-4 flex justify-between items-center bg-white/5 p-3 rounded-2xl">
+                    <span class="text-[9px] text-slate-400">Paga rápido sin colas</span>
+                    <button class="text-[10px] font-bold text-white border-b border-orange-400">Recargar</button>
                 </div>
-                <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">👤</div>
-            </header>
-            <div class="flex-grow overflow-y-auto no-scrollbar p-6 pt-0">
-                <div class="bg-slate-900 rounded-[30px] p-6 text-white mb-8 shadow-lg">
-                    <p class="text-[10px] opacity-60 uppercase font-bold mb-1">Tu Saldo Disponible</p>
-                    <p class="text-2xl font-bold text-orange-400">S/ 25.00</p>
+            </div>
+
+            <h2 class="font-bold text-slate-800 mb-4 px-2">Menú del Día</h2>
+            
+            <div class="grid grid-cols-2 gap-4 pb-24">
+                <!-- Producto 1 -->
+                <div onclick="addToCart('Café Intenso', 4.50, '☕')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm cursor-pointer">
+                    <div class="bg-orange-50 w-full aspect-square rounded-2xl mb-3 flex items-center justify-center text-4xl">☕</div>
+                    <p class="text-xs font-bold text-slate-800">Café Intenso</p>
+                    <p class="text-orange-600 font-black text-sm mt-1">S/ 4.50</p>
+                    <button class="w-full mt-3 bg-slate-50 py-2 rounded-xl text-[10px] font-bold text-slate-400">AÑADIR</button>
                 </div>
-                <h2 class="font-bold text-lg mb-4">Menú del Día</h2>
-                <div class="grid grid-cols-2 gap-4 mb-24">
-                    <div onclick="addToCart('Café Intenso', 4.50)" class="bg-slate-50 p-4 rounded-3xl border border-slate-100 cursor-pointer active:bg-orange-50">
-                        <div class="text-3xl mb-2">☕</div>
-                        <p class="text-xs font-bold">Café Intenso</p>
-                        <p class="text-orange-600 font-black text-sm">S/ 4.50</p>
-                    </div>
-                    <div onclick="addToCart('Sándwich Pollo', 5.50)" class="bg-slate-50 p-4 rounded-3xl border border-slate-100 cursor-pointer active:bg-orange-50">
-                        <div class="text-3xl mb-2">🥪</div>
-                        <p class="text-xs font-bold">Sándwich Pollo</p>
-                        <p class="text-orange-600 font-black text-sm">S/ 5.50</p>
-                    </div>
+                <!-- Producto 2 -->
+                <div onclick="addToCart('Sándwich Pollo', 5.50, '🥪')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm cursor-pointer">
+                    <div class="bg-blue-50 w-full aspect-square rounded-2xl mb-3 flex items-center justify-center text-4xl">🥪</div>
+                    <p class="text-xs font-bold text-slate-800">Sándwich Pollo</p>
+                    <p class="text-orange-600 font-black text-sm mt-1">S/ 5.50</p>
+                    <button class="w-full mt-3 bg-slate-50 py-2 rounded-xl text-[10px] font-bold text-slate-400">AÑADIR</button>
+                </div>
+                <!-- Producto 3 -->
+                <div onclick="addToCart('Empanada Carne', 3.50, '🥟')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm cursor-pointer">
+                    <div class="bg-yellow-50 w-full aspect-square rounded-2xl mb-3 flex items-center justify-center text-4xl">🥟</div>
+                    <p class="text-xs font-bold text-slate-800">Empanada Carne</p>
+                    <p class="text-orange-600 font-black text-sm mt-1">S/ 3.50</p>
+                    <button class="w-full mt-3 bg-slate-50 py-2 rounded-xl text-[10px] font-bold text-slate-400">AÑADIR</button>
+                </div>
+                <!-- Producto 4 -->
+                <div onclick="addToCart('Jugo Papaya', 5.00, '🥤')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm cursor-pointer">
+                    <div class="bg-red-50 w-full aspect-square rounded-2xl mb-3 flex items-center justify-center text-4xl">🥤</div>
+                    <p class="text-xs font-bold text-slate-800">Jugo Papaya</p>
+                    <p class="text-orange-600 font-black text-sm mt-1">S/ 5.00</p>
+                    <button class="w-full mt-3 bg-slate-50 py-2 rounded-xl text-[10px] font-bold text-slate-400">AÑADIR</button>
                 </div>
             </div>
         </div>
-        <!-- PANTALLA CARRITO -->
-        <div id="cart" class="screen bg-slate-50">
-            <header class="p-6 bg-white flex items-center gap-4 border-b">
-                <button onclick="nav('home')" class="text-slate-400 p-1 text-xl">←</button>
-                <h1 class="text-xl font-bold">Tu Orden</h1>
-            </header>
-            <div id="cart-list" class="p-6 flex-grow overflow-y-auto no-scrollbar space-y-4"></div>
-            <div class="bg-white p-8 rounded-t-[40px] shadow-2xl">
-                <div class="flex justify-between items-center mb-6">
-                    <span class="text-slate-400 font-bold uppercase text-[10px]">Total</span>
-                    <span id="cart-total" class="text-2xl font-black">S/ 0.00</span>
-                </div>
-                <button onclick="nav('success')" class="w-full btn-primary py-5 rounded-2xl text-lg font-bold shadow-lg">Pagar Ahora</button>
-            </div>
-        </div>
-        <!-- PANTALLA ÉXITO -->
-        <div id="success" class="screen bg-white items-center justify-center p-8 text-center">
-            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6 text-4xl">✓</div>
-            <h2 class="text-2xl font-black mb-2">¡Pedido Listo!</h2>
-            <div class="bg-slate-900 p-8 rounded-3xl w-full mb-10">
-                <p class="text-4xl font-mono font-black text-white">SISE-24</p>
-            </div>
-            <button onclick="resetApp()" class="text-orange-600 font-bold">Volver al Inicio</button>
-        </div>
-        <!-- NAVBAR -->
-        <nav id="navbar" class="h-20 bg-white border-t flex justify-around items-center sticky bottom-0">
-            <button onclick="nav('home')" class="text-orange-500 text-2xl">🏠</button>
-            <button onclick="nav('cart')" class="relative text-slate-300 text-2xl">
-                🛒<span id="badge" class="absolute -top-1 -right-1 bg-orange-600 text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white" style="display:none">0</span>
+
+        <!-- Barra Navegación -->
+        <nav class="h-20 bg-white border-t border-slate-100 flex justify-around items-center shrink-0">
+            <button onclick="showScreen('home')" class="p-3 text-orange-500 text-2xl">🏠</button>
+            <button onclick="showScreen('cart')" class="relative p-3 text-slate-300 text-2xl">
+                🛒
+                <span id="cart-badge" class="absolute top-2 right-2 bg-orange-600 text-white text-[9px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white" style="display:none">0</span>
             </button>
-            <button class="text-slate-300 text-2xl">👤</button>
+            <button class="p-3 text-slate-300 text-2xl">👤</button>
         </nav>
     </div>
-    <script>
-        let cart = [];
-        function nav(id) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.getElementById('navbar').style.display = (id === 'success') ? 'none' : 'flex';
+
+    <!-- PANTALLA CARRITO -->
+    <div id="cart" class="screen bg-slate-50">
+        <header class="p-6 bg-white flex items-center gap-4 shadow-sm shrink-0">
+            <button onclick="showScreen('home')" class="text-2xl">✕</button>
+            <h1 class="text-xl font-bold">Mi Pedido</h1>
+        </header>
+        <div id="cart-items" class="p-5 flex-grow overflow-y-auto no-scrollbar space-y-4">
+            <!-- Items se cargan aquí -->
+        </div>
+        <div class="bg-white p-8 rounded-t-[3rem] shadow-2xl shrink-0">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-slate-400 font-bold text-xs uppercase tracking-widest">Total a pagar</span>
+                <span id="cart-total" class="text-3xl font-black text-slate-900">S/ 0.00</span>
+            </div>
+            <button onclick="showScreen('success')" class="w-full btn-orange py-5 rounded-2xl text-lg font-bold shadow-lg">
+                Pagar Ahora
+            </button>
+        </div>
+    </div>
+
+    <!-- PANTALLA ÉXITO -->
+    <div id="success" class="screen bg-white items-center justify-center p-10 text-center">
+        <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-8 text-5xl animate-bounce">✓</div>
+        <h2 class="text-3xl font-black text-slate-900 mb-2">¡Listo!</h2>
+        <p class="text-slate-400 text-sm mb-12">Tu pedido ha sido enviado a la cocina. Te avisaremos cuando esté listo.</p>
+        
+        <div class="bg-slate-900 p-8 rounded-[2.5rem] w-full mb-12 shadow-2xl">
+            <p class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-2">Orden de Recojo</p>
+            <p class="text-5xl font-mono font-black text-white">#A-042</p>
+        </div>
+
+        <button onclick="resetApp()" class="font-bold text-orange-600 border-b-2 border-orange-600 pb-1">Hacer otro pedido</button>
+    </div>
+
+</div>
+
+<script>
+    let cart = [];
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'cart') renderCart();
+    }
+
+    function addToCart(name, price, icon) {
+        cart.push({name, price, icon});
+        updateBadge();
+        // Feedback visual
+        const badge = document.getElementById('cart-badge');
+        badge.classList.add('scale-150');
+        setTimeout(() => badge.classList.remove('scale-150'), 200);
+    }
+
+    function updateBadge() {
+        const badge = document.getElementById('cart-badge');
+        badge.innerText = cart.length;
+        badge.style.display = cart.length > 0 ? 'flex' : 'none';
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items');
+        const totalContainer = document.getElementById('cart-total');
+        
+        if(cart.length === 0) {
+            container.innerHTML = `<div class="text-center py-20 text-slate-300">
+                <p class="text-6xl mb-4">🛒</p>
+                <p class="font-bold">Tu carrito está vacío</p>
+            </div>`;
+            totalContainer.innerText = "S/ 0.00";
+            return;
         }
-        function addToCart(n, p) { cart.push({n, p}); updateUI(); }
-        function updateUI() {
-            const list = document.getElementById('cart-list');
-            const total = document.getElementById('cart-total');
-            const badge = document.getElementById('badge');
-            list.innerHTML = cart.length ? '' : '<p class="text-center py-20 text-slate-300">Vacío</p>';
-            let sum = 0;
-            cart.forEach((item, i) => {
-                sum += item.p;
-                list.innerHTML += `<div class="bg-white p-4 rounded-2xl flex justify-between shadow-sm"><span>${item.n}</span><span class="font-bold">S/ ${item.p.toFixed(2)}</span></div>`;
-            });
-            total.innerText = `S/ ${sum.toFixed(2)}`;
-            badge.style.display = cart.length ? 'flex' : 'none';
-            badge.innerText = cart.length;
-        }
-        function resetApp() { cart = []; updateUI(); nav('home'); }
-    </script>
+
+        container.innerHTML = '';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+            total += item.price;
+            container.innerHTML += `
+                <div class="bg-white p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="text-2xl">${item.icon}</div>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm">${item.name}</p>
+                            <p class="text-orange-600 font-bold text-xs">S/ ${item.price.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${index})" class="text-slate-300 p-2">✕</button>
+                </div>
+            `;
+        });
+        totalContainer.innerText = `S/ ${total.toFixed(2)}`;
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        updateBadge();
+        renderCart();
+    }
+
+    function resetApp() {
+        cart = [];
+        updateBadge();
+        showScreen('home');
+    }
+</script>
+
 </body>
 </html>
